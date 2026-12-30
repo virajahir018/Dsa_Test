@@ -19,41 +19,27 @@ function TwoSum(nums, k) {
 }
 // console.log(TwoSum([2, 7, 11, 15], 9))
 
-function LongestSubstringWithoutRepeatingCharacters(str, k) {
-    let count = 0
-    let vowels = "aeiou"
-
-    let max = 0;
+function LongestSubstringWithoutRepeatingCharacters(s, k) {
+    let set = new Set();
 
     let left = 0;
+    let max = 0;
 
-    for (let i = 0; i < k; i++) {
+    for (let right = 0; right < s.length; right++) {
 
-        if (vowels.includes(str[i])) {
-            count++;
-        }
-    }
-
-    max = count;
-
-    for (let i = k; i < str.length; i++) {
-
-        if (vowels.includes(str[left])) {
-            count--;
+        while (set.has(s[right])) {
+            set.delete(s[left]);
+            left++;
         }
 
-        left++;
+        set.add(s[right]);
 
-        max = Math.max(count, i + 1 - left);
-
-        if (vowels.includes(str[i])) {
-            count++;
-        }
+        max = Math.max(max, right + 1 - left)
     }
     return max
 
 }
-// console.log(LongestSubstringWithoutRepeatingCharacters("abcabcbb", 3));
+console.log(LongestSubstringWithoutRepeatingCharacters("abcabcbb", 3));
 
 function NextGreaterElement(nums) {
 
@@ -64,7 +50,7 @@ function NextGreaterElement(nums) {
         arr.push(-1);
     }
 
-    for (let i = 0; i < n-1; i++) {
+    for (let i = 0; i < n - 1; i++) {
 
         let cur = i + 1;
 
